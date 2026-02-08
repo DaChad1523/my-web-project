@@ -1,5 +1,6 @@
 import os
 import shutil
+import sys
 
 from src.copystatic import copy_files_recursive
 from src.markdown_blocks import markdown_to_html_node
@@ -70,6 +71,11 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
 
 
 def main():
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+    else:
+        basepath = "/"
+
     print("Deleting public directory...")
     if os.path.exists(DIR_PUBLIC):
         shutil.rmtree(DIR_PUBLIC)
