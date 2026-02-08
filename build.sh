@@ -1,1 +1,2 @@
-python3 src/main.py "/my-web-project/"
+#!/bin/bash 
+python3 main.py "/my-web-project/"
